@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TuyaClaw × Gohome 战略升级方案</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --primary: #001529;
+            --secondary: #1890ff;
+            --accent: #ff7a45; /* 改为橙色作为强调色 */
+            --text-light: #e6f7ff;
+            --tuya-orange: #ff6b00;
+            --gohome-blue: #1890ff;
+        }
+        body {
+            background-color: var(--primary);
+            color: var(--text-light);
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            overflow: hidden;
+        }
+        .slide {
+            display: none;
+            height: 100vh;
+            width: 100vw;
+            padding: 4rem;
+            box-sizing: border-box;
+            background: radial-gradient(circle at center, #002140 0%, #001529 100%);
+        }
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #ff9c6e, #ff7a45);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .nav-btn {
+            position: fixed;
+            bottom: 2rem;
+            background: rgba(255, 122, 69, 0.3);
+            border: none;
+            color: white;
+            padding: 1rem;
+            cursor: pointer;
+            border-radius: 50%;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        .nav-btn:hover { background: rgba(255, 122, 69, 0.6); transform: scale(1.1); }
+        #prev { left: 2rem; }
+        #next { right: 2rem; }
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+            z-index: 1000;
+        }
+        .icon-box {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="progress-bar" id="progress"></div>
+
+    <!-- Slide 1: Cover -->
+    <div class="slide active animate__animated animate__fadeIn" id="slide-1">
+        <div class="flex flex-col items-center text-center">
+            <div class="flex gap-8 mb-8 items-center">
+                <div class="text-3xl font-bold italic">TUYA<span class="text-orange-500">CLAW</span></div>
+                <div class="text-3xl font-light">×</div>
+                <div class="text-3xl font-bold text-blue-500">Gohome</div>
+            </div>
+            <h1 class="text-6xl font-extrabold mb-6 tracking-tight">让Gohome的设备成为<br><span class="gradient-text">“物理世界AI管家”</span></h1>
+            <p class="text-2xl text-blue-200 opacity-80 mb-12">从智能硬件到AI服务商的战略升级</p>
+            <div class="w-2/3 h-64 bg-slate-800 rounded-xl overflow-hidden relative border border-orange-500/30">
+                <div class="absolute inset-0 opacity-40 bg-[url('https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')] bg-cover"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="p-8 border-2 border-orange-400 rounded-full animate-pulse">
+                        <svg class="w-20 h-20 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 2: Directory -->
+    <div class="slide" id="slide-2">
+        <h2 class="text-4xl font-bold mb-10 border-l-4 border-orange-500 pl-4">目录 / CONTENT</h2>
+        <div class="grid grid-cols-2 gap-x-20 gap-y-4 text-xl">
+            <div class="flex items-center gap-4"><span class="text-orange-500 font-bold">01</span> 行业趋势：AI Agent的下一个战场</div>
+            <div class="flex items-center gap-4"><span class="text-orange-500 font-bold">04</span> 四大核心价值：产品、用户、出海、品牌</div>
+            <div class="flex items-center gap-4"><span class="text-orange-500 font-bold">02</span> Gohome当前面临的四大增长瓶颈</div>
+            <div class="flex items-center gap-4"><span class="text-orange-500 font-bold">05</span> 合作价值量化与落地路径</div>
+            <div class="flex items-center gap-4"><span class="text-orange-500 font-bold">03</span> <span class="text-orange-400">TuyaClaw</span>：量身定制的AI能力引擎</div>
+            <div class="flex items-center gap-4"><span class="text-orange-500 font-bold">06</span> 下一步行动</div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Trend -->
+    <div class="slide" id="slide-3">
+        <h2 class="text-4xl font-bold mb-8">AI Agent的下一个战场：<span class="text-orange-400">物理世界</span></h2>
+        <div class="flex gap-8 h-full items-center">
+            <div class="flex-1 card p-8 h-80 flex flex-col justify-center">
+                <h3 class="text-xl font-bold mb-4 text-gray-400 italic">屏幕内AI (已同质化)</h3>
+                <ul class="space-y-2 opacity-70">
+                    <li>• 写代码、发消息、做PPT</li>
+                    <li>• 纯数字交互，缺乏生活触感</li>
+                    <li>• 存量竞争极其激烈</li>
+                </ul>
+            </div>
+            <div class="text-4xl text-orange-500">VS</div>
+            <div class="flex-1 card p-8 h-80 flex flex-col justify-center border-orange-500/50 bg-orange-500/10">
+                <h3 class="text-xl font-bold mb-4 text-orange-400 italic">物理世界AI (核心差异化)</h3>
+                <ul class="space-y-2">
+                    <li>• 真正的差异化来自“执行力”</li>
+                    <li>• 灯光、空调、窗帘等深度联动</li>
+                    <li>• <strong>2026年60%新款设备内置Agent</strong></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Pain Points -->
+    <div class="slide" id="slide-4">
+        <h2 class="text-4xl font-bold mb-8 text-center"><span class="text-blue-400">Gohome</span> 正站在关键的转折点</h2>
+        <div class="grid grid-cols-4 gap-6">
+            <div class="card p-6 text-center">
+                <div class="icon-box">📦</div>
+                <h3 class="font-bold mb-2">产品同质化</h3>
+                <p class="text-sm opacity-60">插座、开关功能相似，缺乏硬核差异化卖点</p>
+            </div>
+            <div class="card p-6 text-center">
+                <div class="icon-box">📱</div>
+                <h3 class="font-bold mb-2">用户粘性低</h3>
+                <p class="text-sm opacity-60">App打开率低，购后即“失联”，无法持续交互</p>
+            </div>
+            <div class="card p-6 text-center">
+                <div class="icon-box">🌍</div>
+                <h3 class="font-bold mb-2">出海成本高</h3>
+                <p class="text-sm opacity-60">31国适配需大量自研投入，协议复杂</p>
+            </div>
+            <div class="card p-6 text-center">
+                <div class="icon-box">🏷️</div>
+                <h3 class="font-bold mb-2">品牌缺AI标签</h3>
+                <p class="text-sm opacity-60">停留在“智能硬件”认知，错失AI溢价</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Solution -->
+    <div class="slide" id="slide-5">
+        <h2 class="text-4xl font-bold mb-6"><span class="text-orange-500">TuyaClaw</span>：<span class="text-blue-400">Gohome</span> 的AI能力引擎</h2>
+        <div class="flex items-center gap-12">
+            <div class="w-1/2">
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-orange-600 flex items-center justify-center">1</div>
+                        <div><p class="font-bold">双重掌控力</p><p class="text-sm opacity-60">同时具备屏幕掌控力和物理世界执行力</p></div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-orange-600 flex items-center justify-center">2</div>
+                        <div><p class="font-bold">原生生态接入</p><p class="text-sm opacity-60">直接控制3000+品类，兼容Home Assistant</p></div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-8 h-8 rounded-full bg-orange-600 flex items-center justify-center">3</div>
+                        <div><p class="font-bold">全球化部署</p><p class="text-sm opacity-60">多模型订阅，一键覆盖全球云服务</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="w-1/2 p-4 border border-orange-500 rounded-lg bg-orange-900/20">
+                <div class="text-center p-4 bg-orange-600 rounded mb-4 font-bold text-white">TuyaClaw 核心大脑</div>
+                <div class="flex justify-between gap-4">
+                    <div class="flex-1 p-3 bg-slate-700 rounded text-xs text-center">数字世界<br>(API/网页/App)</div>
+                    <div class="flex-1 p-3 bg-slate-700 rounded text-xs text-center">物理世界<br>(Gohome设备)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 6: Product Diff -->
+    <div class="slide" id="slide-6">
+        <h2 class="text-4xl font-bold mb-8">能力一：让每一款设备成为“AI原生”</h2>
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="border-b border-orange-500/30 text-orange-400">
+                    <th class="py-4 px-2">现有产品</th>
+                    <th class="py-4 px-2">接入后新增能力</th>
+                    <th class="py-4 px-2">差异化卖点</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="border-b border-white/10">
+                    <td class="py-4 px-2">智能插座</td>
+                    <td class="py-4 px-2">自然语言模糊控制 + 场景联动</td>
+                    <td class="py-4 px-2 text-orange-400">“会主动服务的插座”</td>
+                </tr>
+                <tr class="border-b border-white/10">
+                    <td class="py-4 px-2">智能开关</td>
+                    <td class="py-4 px-2">意图识别，多设备智能协同</td>
+                    <td class="py-4 px-2 text-orange-400">“全屋智能总控中心”</td>
+                </tr>
+                <tr>
+                    <td class="py-4 px-2">摄像头</td>
+                    <td class="py-4 px-2">视觉AI感知 + 逻辑执行</td>
+                    <td class="py-4 px-2 text-orange-400">“能看懂需求的守护者”</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Slide 7: Stickiness -->
+    <div class="slide" id="slide-7">
+        <h2 class="text-4xl font-bold mb-8">能力二：从“控制面板”到“高频入口”</h2>
+        <div class="flex gap-12 items-center">
+            <div class="flex-1 card p-8">
+                <div class="text-6xl font-bold text-orange-500 mb-2">10-20%</div>
+                <p class="text-gray-400">传统 IoT App 月活</p>
+            </div>
+            <div class="text-4xl text-orange-400">➔</div>
+            <div class="flex-1 card p-8 border-orange-400">
+                <div class="text-6xl font-bold text-orange-400 mb-2">5-10倍</div>
+                <p class="text-gray-400">日均交互提升潜力</p>
+            </div>
+        </div>
+        <p class="mt-8 text-center text-xl italic text-orange-200 opacity-60"><span class="text-blue-400">GHome App</span> 将成为用户家庭生活的“AI对话中心”</p>
+    </div>
+
+    <!-- Slide 8: Global -->
+    <div class="slide" id="slide-8">
+        <h2 class="text-4xl font-bold mb-8 text-center">能力三：低成本快速出海</h2>
+        <div class="grid grid-cols-3 gap-6">
+            <div class="p-6 border-r border-white/10">
+                <h3 class="text-orange-400 font-bold mb-4">合规与云端</h3>
+                <p class="text-sm opacity-70">涂鸦全球云覆盖200+国家，无需担心GDPR等法规，开箱即合规。</p>
+            </div>
+            <div class="p-6 border-r border-white/10">
+                <h3 class="text-orange-400 font-bold mb-4">多语言AI</h3>
+                <p class="text-sm opacity-70">原生支持多模型自动调度，无论德语还是西语，AI响应零时差。</p>
+            </div>
+            <div class="p-6">
+                <h3 class="text-orange-400 font-bold mb-4">协议互通</h3>
+                <p class="text-sm opacity-70">打破生态壁垒，让 <span class="text-blue-400">Gohome</span> 设备在任何海外市场都能快速融入主流方案。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9: Brand -->
+    <div class="slide" id="slide-9">
+        <h2 class="text-4xl font-bold mb-8">能力四：品牌升维与AI标签</h2>
+        <div class="relative py-20">
+            <div class="absolute left-0 bottom-0 w-full h-1 bg-white/10"></div>
+            <div class="flex justify-between items-end">
+                <div class="text-center w-1/4">
+                    <div class="h-16 w-1 bg-slate-500 mx-auto mb-4"></div>
+                    <p class="text-gray-500">智能硬件</p>
+                    <p class="text-xs">价格竞争</p>
+                </div>
+                <div class="text-center w-1/4">
+                    <div class="h-32 w-1 bg-orange-500 mx-auto mb-4"></div>
+                    <p class="text-orange-400 font-bold">AI硬件</p>
+                    <p class="text-xs">品牌溢价</p>
+                </div>
+                <div class="text-center w-1/4">
+                    <div class="h-48 w-2 bg-orange-400 mx-auto mb-4 shadow-[0_0_15px_orange]"></div>
+                    <p class="text-orange-400 font-bold text-xl">AI服务商</p>
+                    <p class="text-xs">估值倍增</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 10: Value -->
+    <div class="slide" id="slide-10">
+        <h2 class="text-4xl font-bold mb-10 text-center">合作价值总结</h2>
+        <div class="grid grid-cols-2 gap-8">
+            <div class="card p-6 flex gap-4 items-center">
+                <div class="text-3xl">🚀</div>
+                <div><h3 class="font-bold">产品价值</h3><p class="text-sm opacity-60">3000万设备池秒变AI入口</p></div>
+            </div>
+            <div class="card p-6 flex gap-4 items-center">
+                <div class="text-3xl">📈</div>
+                <div><h3 class="font-bold">用户价值</h3><p class="text-sm opacity-60">GHome App月活有望提升至50%+</p></div>
+            </div>
+            <div class="card p-6 flex gap-4 items-center">
+                <div class="text-3xl">🌐</div>
+                <div><h3 class="font-bold">市场价值</h3><p class="text-sm opacity-60">31国出海成本降低40%</p></div>
+            </div>
+            <div class="card p-6 flex gap-4 items-center">
+                <div class="text-3xl">💎</div>
+                <div><h3 class="font-bold">品牌价值</h3><p class="text-sm opacity-60">抢占“AI管家”心智标签</p></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 11: Roadmap -->
+    <div class="slide" id="slide-11">
+        <h2 class="text-4xl font-bold mb-10 text-center">落地路径：三步走，快速上线</h2>
+        <div class="flex justify-between relative mt-10">
+            <div class="absolute top-1/2 left-0 w-full h-0.5 bg-orange-500/30 -z-10"></div>
+            <div class="w-1/4 text-center">
+                <div class="w-12 h-12 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-4 border-4 border-primary text-white">1</div>
+                <h3 class="font-bold">POC阶段 (2周)</h3>
+                <p class="text-xs opacity-60">选取1-2款主力产品，涂鸦协助完成场景验证</p>
+            </div>
+            <div class="w-1/4 text-center">
+                <div class="w-12 h-12 bg-orange-600 rounded-full flex items-center justify-center mx-auto mb-4 border-4 border-primary text-white">2</div>
+                <h3 class="font-bold">试点阶段 (4周)</h3>
+                <p class="text-xs opacity-60">海外特定市场灰度发布，收集用户数据反馈</p>
+            </div>
+            <div class="w-1/4 text-center">
+                <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center mx-auto mb-4 border-4 border-primary text-white shadow-[0_0_10px_orange]">3</div>
+                <h3 class="font-bold">全面推广</h3>
+                <p class="text-xs opacity-60">全产品线接入，市场同步宣发</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 12: Action -->
+    <div class="slide" id="slide-12">
+        <h2 class="text-4xl font-bold mb-12 text-center">下一步：让我们启动POC</h2>
+        <div class="flex justify-center gap-12">
+            <div class="card p-10 text-center border-2 border-orange-400">
+                <p class="text-gray-400 mb-4">确定团队对接</p>
+                <p class="text-2xl font-bold">TODAY</p>
+            </div>
+            <div class="card p-10 text-center">
+                <p class="text-gray-400 mb-4">技术对接会议</p>
+                <p class="text-2xl font-bold">NEXT WEEK</p>
+            </div>
+            <div class="card p-10 text-center">
+                <p class="text-gray-400 mb-4">完成测试报告</p>
+                <p class="text-2xl font-bold">WEEK 3</p>
+            </div>
+        </div>
+        <button class="mt-16 mx-auto block px-12 py-4 bg-orange-500 text-white font-bold rounded-full hover:scale-105 transition active:scale-95 shadow-[0_0_20px_rgba(255,107,0,0.5)]">启动项目对接</button>
+    </div>
+
+    <!-- Slide 13: End -->
+    <div class="slide" id="slide-13">
+        <div class="flex flex-col items-center text-center">
+            <h1 class="text-8xl font-black mb-8 italic gradient-text uppercase">Thank You</h1>
+            <p class="text-2xl opacity-60 mb-12">携手迈向物理世界AI新纪元</p>
+            <div class="flex gap-4">
+                <div class="text-3xl font-bold italic">TUYA<span class="text-orange-500">CLAW</span></div>
+                <div class="text-3xl font-light">×</div>
+                <div class="text-3xl font-bold text-blue-500">Gohome</div>
+            </div>
+        </div>
+    </div>
+
+    <button id="prev" class="nav-btn">←</button>
+    <button id="next" class="nav-btn">→</button>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const progress = document.getElementById('progress');
+        let currentSlide = 0;
+
+        function updateSlide() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'animate__fadeIn');
+                if(index === currentSlide) {
+                    slide.classList.add('active', 'animate__fadeIn');
+                }
+            });
+            progress.style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
+        }
+
+        document.getElementById('next').addEventListener('click', () => {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        });
+
+        document.getElementById('prev').addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'ArrowRight' || e.key === ' ') {
+                document.getElementById('next').click();
+            } else if(e.key === 'ArrowLeft') {
+                document.getElementById('prev').click();
+            }
+        });
+    </script>
+</body>
+</html>
